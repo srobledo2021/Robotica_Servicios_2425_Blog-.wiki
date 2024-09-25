@@ -1,3 +1,0 @@
-# **Blogs**
-
-Localized Vacuum Cleaner
