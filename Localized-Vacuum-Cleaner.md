@@ -73,4 +73,4 @@ You can also delete the wall and locate the robot in the exact same pixel the co
 
 You can even calculate the real robot length by measuring its location and then moving it r distance: 
 
-![image](https://github.com/user-attachments/assets/b73a4ea0-a714-48ca-9e86-991ba0cf2305)
+![20240927_172940](https://github.com/user-attachments/assets/e849d9b1-b76e-493a-9eb1-70160e9e99bc)
