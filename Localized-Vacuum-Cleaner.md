@@ -67,9 +67,6 @@ for i in range(rows):
 
 After this is done, we have guessed that the real coordinates x = 5.101 and y = -3.283 could refer to the pixel: (68,48). Besides, it is important to calculate the size of the robot in pixels, because the pixel we are trying to locate is the one on the corner and our robot is located to that pixel a distance R (its own radius). That is why in here if, for example, robot radius is 10 pixels, we will be adding those 10 pixels to X and other 10 to Y, as the center robot pixel is located that exact distance from the pixel we've guessed.
 
-This has to be done in the lower left and lower right corners, using the same loop method to guess the corner pixel and then the real one adding the radius. Take into account that in those other corners you may even have to take away the distance. as the axes are like this: 
-
-![image](https://github.com/user-attachments/assets/bcce21c6-1edf-4cd0-83de-a349d0edaf66)
-
+This has to be done in the lower left and lower right corners, using the same loop method to guess the corner pixel and then the real one adding the radius. Take into account that in those other corners you may even have to take away the distance. as the axes are: Y axis left to right and X axes  up to down.
 
 You can also delete the wall and locate the robot in the exact same pixel the corner was, so that there will be no need of calculating anything.
