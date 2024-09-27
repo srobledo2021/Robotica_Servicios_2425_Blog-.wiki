@@ -1,12 +1,5 @@
 # Welcome to the Localized Vacuum Cleaner blog!
 
-##  [**Introduction. What is this practice about?**](#Introduction)
-
-## [**Resolution**](#Resolution)
-
-## [**Difficulties**]()
-
-##  [**Media**]()
 
 ----------------------------------------------
 
