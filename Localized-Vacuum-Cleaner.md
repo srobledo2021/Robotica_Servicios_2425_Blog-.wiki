@@ -70,3 +70,7 @@ After this is done, we have guessed that the real coordinates x = 5.101 and y = 
 This has to be done in the lower left and lower right corners, using the same loop method to guess the corner pixel and then the real one adding the radius. Take into account that in those other corners you may even have to take away the distance. as the axes are: Y axis left to right and X axes  up to down.
 
 You can also delete the wall and locate the robot in the exact same pixel the corner was, so that there will be no need of calculating anything.
+
+You can even calculate the real robot length by measuring its location and then moving it r distance: 
+
+![image](https://github.com/user-attachments/assets/b73a4ea0-a714-48ca-9e86-991ba0cf2305)
