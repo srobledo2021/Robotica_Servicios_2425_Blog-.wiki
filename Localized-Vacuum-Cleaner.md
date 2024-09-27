@@ -46,10 +46,12 @@ We can get the real position by using: get_robot_position(). Now we need to gues
 map_url = '/RoboticsAcademy/exercises/static/exercises/vacuum_cleaner_loc_newmanager/resources/images/mapgrannyannie.png'
 map_data = GUI.getMap(map_url)
 ```
-Then we will be using this matrix to search through it until we are able to know the uooer left pixel coordinates.
+Then we will be using this matrix to search through it until we are able to know the upper left pixel coordinates.
 
 
 ![image](https://github.com/user-attachments/assets/fa247ac3-8433-4fec-97d5-d0cc85dacfb6)
+![image](https://github.com/user-attachments/assets/8015204e-c416-4c59-afaa-26686a4a6e31)
+
 
 By using a loop we can guess that pixel: 
 
@@ -63,4 +65,6 @@ for i in range(rows):
                  return 
 ```
 
-After this is done, we have guessed that the real coordinates x = 5.101 and y = -3.283 could refer to the pixel: (68,48). Besides, it is important to calculate the size of the robot in pixels
+After this is done, we have guessed that the real coordinates x = 5.101 and y = -3.283 could refer to the pixel: (68,48). Besides, it is important to calculate the size of the robot in pixels, because the pixel we are trying to locate is the one on the corner and our robot is located to that pixel a distance R (its own radius). That is why in here if, for example, robot radius is 10 pixels, we will be adding those 10 pixels to X and other 10 to Y, as the center robot pixel is located that exact distance from the pixel we've guessed.
+
+This has to be done in the lower left and lower right corners, using the same loop method to guess the corner pixel and then the real one adding the radius. Take into account that in those other corners you may even have to take away the distance. as the axes are like this: 
