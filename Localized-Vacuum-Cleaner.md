@@ -74,3 +74,13 @@ You can also delete the wall and locate the robot in the exact same pixel the co
 You can even calculate the real robot length by measuring its location and then moving it r distance: 
 
 ![20240927_172940](https://github.com/user-attachments/assets/e849d9b1-b76e-493a-9eb1-70160e9e99bc)
+
+
+### **Conversion**
+Now having a bunch of points we can convert real positions to pixels. This will be done like this: 
+
+
+
+### **Cell map**
+
+Then we have to create a matrix so that we can display it by using GUI.showNumpy(matrix_name). We will be including each pixel color ( 0 or 127) and then every time a cell is marked as seen or visited, we will use red color to mark it down (128). Th
