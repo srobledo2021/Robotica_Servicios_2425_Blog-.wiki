@@ -77,3 +77,7 @@ Now having a bunch of points we can convert real positions to pixels. This will 
 ### **Cell map**
 
 Then we have to create a matrix so that we can display it by using GUI.showNumpy(matrix_name). We will be including each pixel color ( 0 or 127) and then every time a cell is marked as seen or visited, we will use red color to mark it down (128). Th
+
+
+
+![image](https://github.com/user-attachments/assets/feaa7910-c8b8-4af3-b858-017669e139eb)
