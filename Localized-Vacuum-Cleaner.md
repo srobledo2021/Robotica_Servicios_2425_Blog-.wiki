@@ -168,6 +168,4 @@ To navigate we are using the same method as the one used in the exercise 4 made 
 
 ---------------------------------------------
 
-
-
-![image](https://github.com/user-attachments/assets/feaa7910-c8b8-4af3-b858-017669e139eb)
+![image](https://github.com/user-attachments/assets/dbb5049b-872a-4031-b0f3-853a697f8c41)
