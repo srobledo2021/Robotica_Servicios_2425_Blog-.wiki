@@ -75,11 +75,49 @@ Now that we have a bunch of points, we can convert real positions to pixels. Thi
 
 It is applied to convert the real-world coordinates (xreal,yreal) into pixel coordinates (xpixel,ypixel). For that, we use these equations:
 
-x_pixel = a * x_real + b * y_real + tx
-y_pixel = c * x_real + d * y_real + ty
+```
+[x_pixel]     [ a   b ]   [x_real]       [tx]
+|       |  =  |       | * |      |   +   |  |
+[y_pixel]     [ c   d ]   [y_real]       |ty]
+```
 
 We use the function solve_affine_transformation(real_coords, pixel_coords) to find the affine transformation parameters based on the three reference points.
 Once the affine transformation parameters are calculated, they are applied to convert any real world coordinates into pixel coordinates.
+
+The exact same thing is done, but this time, backwards. In this case we have to invert the affine transformation matrix to get the real coordinates from pixels.
+
+This is the logic that is being used in map2real() and real2map() functions, to convert pixels to coordinates or so.
+
+-------------------------------------------------
+
+To get the parameters in this transformation, we are going to use an example:
+
+Given three real-world points p<sub>1</sub>, <sub>p2</sub>, and <sub>p3</sub> with coordinates:
+
+    p1=(x1,y1)
+    p2=(x2,y2)
+    p3=(x3,y3)
+
+and their corresponding pixel coordinates:
+
+    p1=(x<sub>pixel1</sub>,y<sub>pixel1</sub>)
+    p2=(x<sub>pixel2</sub>,y<sub>pixel2</sub>)
+    p3=(x<sub>pixel3</sub>,y<sub>pixel3</sub>)
+
+The function solves the following system of equations for the parameters a, b, tx, c, d, and ty:
+
+    x<sub>pixel1</sub>=a⋅x1+b⋅y1+tx
+    x<sub>pixel1​</sub>=a⋅x1+b⋅y1+tx
+    y<sub>pixel1</sub>=c⋅x1+d⋅y1+ty
+    y<sub>pixel1​</sub>=c⋅x1+d⋅y1+ty
+    x<sub>pixel2</sub>=a⋅x2+b⋅y2+tx
+    x<sub>pixel2​</sub>=a⋅x2+b⋅y2+tx
+    y<sub>pixel2</sub>=c⋅x2+d⋅y2+ty
+    y<sub>pixel2​</sub>=c⋅x2+d⋅y2+ty
+    x<sub>pixel3</sub>=a⋅x3+b⋅y3+tx
+    x<sub>pixel3​</sub>=a⋅x3+b⋅y3+tx
+    y<sub>pixel3</sub>=c⋅x3+d⋅y3+ty
+    y<sub>pixel3</sub>​=c⋅x3+d⋅y3+ty
 
 ### **Cell map**
 
