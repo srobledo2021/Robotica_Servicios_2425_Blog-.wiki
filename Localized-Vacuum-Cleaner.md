@@ -26,6 +26,7 @@ In my case, I will be using the function 'get_robot_position()' to get these las
 
 - GUI.getMap(url) - Returns a numpy array with the image data in a 3 dimensional array (R, G, B, A). The URL of the Vacuum Cleaner Loc map is ‘/RoboticsAcademy/exercises/static/exercises/vacuum_cleaner_loc_newmanager/resources/mapgrannyannie.png
 
+----------------------------------------------
 
 # Step by step
 
@@ -66,6 +67,7 @@ You can also delete the wall and locate the robot in the exact same pixel the co
 
 Robot dimensions are given in the wiki: 16x16 pixels
 
+----------------------------------------------
 
 ### **Conversion**
 Now that we have a bunch of points, we can convert real positions to pixels. This will be done by using an affine transformation:
@@ -136,6 +138,8 @@ The A matrix is constructed using the real-world coordinates, and the vector b c
 
 The transformation parameters (a,b,tx)(a,b,tx) for the xpixel  coordinates and (c,d,ty)(c,d,ty) for the ypixel coordinates are computed by solving the system of linear equations A⋅params=b.
 
+----------------------------------------------
+
 ### **Cell map**
 
 Then we have to create a matrix so that we can display it by using GUI.showNumpy(matrix_name). We will be including each pixel color ( 0 or 127) and then every time a cell is marked as seen or visited, we will use red color to mark it down (128). 
@@ -144,9 +148,26 @@ To do the conversion from pixels to cells, firs we need to convert the map into 
 
 To guess in which cell is a pixel or which pixel can be related to a cell, we simply divide the map width and height by the cell size we want. By multiplying or dividing we can guess that. Take into account that when we transform the cell, we are given the top left pixel.
 
+----------------------------------------------
+# **BSA algorithm**
+
+We will be using this algorithm to get the whole path before moving around. Once we get the path, we simply use navigation to iterate through the path and follow each cell.
+
+The robot checks neighboring cells in a prioritized order (for example, moving up first, then right, down, and finally left).
+
+The robot moves to a new valid neighboring cell and marks it as visited.
+If no valid neighboring cells are found (the robot is surrounded by obstacles or has already visited the neighboring cells), it backtracks to the last visited cell that has unexplored neighbors.
+
+This process of moving forward and backtracking continues until the entire grid is covered or the goal is reached
+
+----------------------------------------------
+
 # **Navigation**
 
 To navigate we are using the same method as the one used in the exercise 4 made last year course. Which is by creating a function and the input values are the target. The function recursively gets the robot location, and uses the Euclidean distance to get closer to the objective. At the same time, you get the real angle to target and subtract the current robot yaw, so that by doing this, the robot can reach the objective.
+
+---------------------------------------------
+
 
 
 ![image](https://github.com/user-attachments/assets/feaa7910-c8b8-4af3-b858-017669e139eb)
