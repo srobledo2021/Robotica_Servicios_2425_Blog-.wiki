@@ -132,11 +132,16 @@ y<sub>pixel3</sub>=c⋅x3+d⋅y3+ty
 
 y<sub>pixel3</sub>​=c⋅x3+d⋅y3+ty
 
+The A matrix is constructed using the real-world coordinates, and the vector b contains the pixel coordinates.
+
+The transformation parameters (a,b,tx)(a,b,tx) for the xpixel  coordinates and (c,d,ty)(c,d,ty) for the ypixel coordinates are computed by solving the system of linear equations A⋅params=b.
 
 ### **Cell map**
 
-Then we have to create a matrix so that we can display it by using GUI.showNumpy(matrix_name). We will be including each pixel color ( 0 or 127) and then every time a cell is marked as seen or visited, we will use red color to mark it down (128). Th
+Then we have to create a matrix so that we can display it by using GUI.showNumpy(matrix_name). We will be including each pixel color ( 0 or 127) and then every time a cell is marked as seen or visited, we will use red color to mark it down (128). 
 
+To do the conversion from pixels to cells, firs we need to convert the map into a matrix with colors, which will be made by getting the dominant color of a cell. In my case cells are 20x20 pixels ( more than the robot diameter). In that case, we can get the dominant color in those 20x20 pixels and then assign the cell color. We are actually doing a 'handmade' erosion.
 
+To guess in which cell is a pixel or which pixel can be related to a cell, we simply divide the map width and height by the cell size we want. By multiplying or dividing we can guess that. Take into account that when we transform the cell, we are given the top left pixel.
 
 ![image](https://github.com/user-attachments/assets/feaa7910-c8b8-4af3-b858-017669e139eb)
