@@ -20,7 +20,7 @@ First of all we need to get to know the robot API:
 - HAL.getPose3d().y - to get the Y coordinate of the robot
 - HAL.getPose3d().yaw - to get the orientation of the robot
 
-In my case, I will be using the function 'get_robot_position()' to get these last 3 numbers at once.
+In my case, I will be using the function 'get_robot_position()' to get these last 3 numbers in only one call.
 
 - GUI.showNumpy(mat) - Displays the matrix sent. Accepts an uint8 numpy matrix, values ranging from 0 to 127 for grayscale and values 128 to 134 for predetermined colors.
 
@@ -60,19 +60,26 @@ for i in range(rows):
 
 After this is done, we have guessed that the real coordinates x = 5.101 and y = -3.283 could refer to the pixel: (68,48). Besides, it is important to calculate the size of the robot in pixels, because the pixel we are trying to locate is the one on the corner and our robot is located to that pixel a distance R (its own radius). That is why in here if, for example, robot radius is 10 pixels, we will be adding those 10 pixels to X and other 10 to Y, as the center robot pixel is located that exact distance from the pixel we've guessed.
 
-This has to be done in the lower left and lower right corners, using the same loop method to guess the corner pixel and then the real one adding the radius. Take into account that in those other corners you may even have to take away the distance. as the axes are: Y axis left to right and X axes  up to down.
+This has to be done in the lower left and lower right corners, using the same loop method to guess the corner pixel and then the real one adding the radius. Take into account that in those other corners you may even have to take away the distance. as the axes are: Y axis left to right and X axes up to down.
 
 You can also delete the wall and locate the robot in the exact same pixel the corner was, so that there will be no need of calculating anything.
 
-You can even calculate the real robot length by measuring its location and then moving it r distance: 
-
-![20240927_172940](https://github.com/user-attachments/assets/e849d9b1-b76e-493a-9eb1-70160e9e99bc)
+Robot dimensions are given in the wiki: 16x16 pixels
 
 
 ### **Conversion**
-Now having a bunch of points we can convert real positions to pixels. This will be done like this: 
+Now that we have a bunch of points, we can convert real positions to pixels. This will be done by using an affine transformation:
+
+![image](https://github.com/user-attachments/assets/0c369524-e847-435a-98a6-3922b30e28ca)
 
 
+It is applied to convert the real-world coordinates (xreal,yreal) into pixel coordinates (xpixel,ypixel). For that, we use these equations:
+
+x_pixel = a * x_real + b * y_real + tx
+y_pixel = c * x_real + d * y_real + ty
+
+We use the function solve_affine_transformation(real_coords, pixel_coords) to find the affine transformation parameters based on the three reference points.
+Once the affine transformation parameters are calculated, they are applied to convert any real world coordinates into pixel coordinates.
 
 ### **Cell map**
 
