@@ -144,4 +144,9 @@ To do the conversion from pixels to cells, firs we need to convert the map into 
 
 To guess in which cell is a pixel or which pixel can be related to a cell, we simply divide the map width and height by the cell size we want. By multiplying or dividing we can guess that. Take into account that when we transform the cell, we are given the top left pixel.
 
+# **Navigation**
+
+To navigate we are using the same method as the one used in the exercise 4 made last year course. Which is by creating a function and the input values are the target. The function recursively gets the robot location, and uses the Euclidean distance to get closer to the objective. At the same time, you get the real angle to target and subtract the current robot yaw, so that by doing this, the robot can reach the objective.
+
+
 ![image](https://github.com/user-attachments/assets/feaa7910-c8b8-4af3-b858-017669e139eb)
