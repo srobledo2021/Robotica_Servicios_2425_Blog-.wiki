@@ -94,30 +94,30 @@ To get the parameters in this transformation, we are going to use an example:
 
 Given three real-world points p<sub>1</sub>, <sub>p2</sub>, and <sub>p3</sub> with coordinates:
 
-    p1=(x1,y1)
-    p2=(x2,y2)
-    p3=(x3,y3)
+p1=(x1,y1)
+p2=(x2,y2)
+p3=(x3,y3)
 
 and their corresponding pixel coordinates:
 
-    p1=(x<sub>pixel1</sub>,y<sub>pixel1</sub>)
-    p2=(x<sub>pixel2</sub>,y<sub>pixel2</sub>)
-    p3=(x<sub>pixel3</sub>,y<sub>pixel3</sub>)
+p1=(x<sub>pixel1</sub>,y<sub>pixel1</sub>)
+p2=(x<sub>pixel2</sub>,y<sub>pixel2</sub>)
+p3=(x<sub>pixel3</sub>,y<sub>pixel3</sub>)
 
 The function solves the following system of equations for the parameters a, b, tx, c, d, and ty:
 
-    x<sub>pixel1</sub>=a⋅x1+b⋅y1+tx
-    x<sub>pixel1​</sub>=a⋅x1+b⋅y1+tx
-    y<sub>pixel1</sub>=c⋅x1+d⋅y1+ty
-    y<sub>pixel1​</sub>=c⋅x1+d⋅y1+ty
-    x<sub>pixel2</sub>=a⋅x2+b⋅y2+tx
-    x<sub>pixel2​</sub>=a⋅x2+b⋅y2+tx
-    y<sub>pixel2</sub>=c⋅x2+d⋅y2+ty
-    y<sub>pixel2​</sub>=c⋅x2+d⋅y2+ty
-    x<sub>pixel3</sub>=a⋅x3+b⋅y3+tx
-    x<sub>pixel3​</sub>=a⋅x3+b⋅y3+tx
-    y<sub>pixel3</sub>=c⋅x3+d⋅y3+ty
-    y<sub>pixel3</sub>​=c⋅x3+d⋅y3+ty
+x<sub>pixel1</sub>=a⋅x1+b⋅y1+tx
+x<sub>pixel1​</sub>=a⋅x1+b⋅y1+tx
+y<sub>pixel1</sub>=c⋅x1+d⋅y1+ty
+y<sub>pixel1​</sub>=c⋅x1+d⋅y1+ty
+x<sub>pixel2</sub>=a⋅x2+b⋅y2+tx
+x<sub>pixel2​</sub>=a⋅x2+b⋅y2+tx
+y<sub>pixel2</sub>=c⋅x2+d⋅y2+ty
+y<sub>pixel2​</sub>=c⋅x2+d⋅y2+ty
+x<sub>pixel3</sub>=a⋅x3+b⋅y3+tx
+x<sub>pixel3​</sub>=a⋅x3+b⋅y3+tx
+y<sub>pixel3</sub>=c⋅x3+d⋅y3+ty
+y<sub>pixel3</sub>​=c⋅x3+d⋅y3+ty
 
 ### **Cell map**
 
