@@ -171,3 +171,5 @@ To navigate we are using the same method as the one used in the exercise 4 made 
 ![image](https://github.com/user-attachments/assets/dbb5049b-872a-4031-b0f3-853a697f8c41)
 
 ![image](https://github.com/user-attachments/assets/7a3db6a5-b939-4061-9d0e-0649a762771a)
+
+![image](https://github.com/user-attachments/assets/d044fad4-56da-4d4b-8340-0dae8410a386)
