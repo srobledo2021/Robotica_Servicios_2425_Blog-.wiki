@@ -112,27 +112,16 @@ The function solves the following system of equations for the parameters a, b, t
 
 x<sub>pixel1</sub>=a⋅x1+b⋅y1+tx
 
-x<sub>pixel1​</sub>=a⋅x1+b⋅y1+tx
-
 y<sub>pixel1</sub>=c⋅x1+d⋅y1+ty
-
-y<sub>pixel1​</sub>=c⋅x1+d⋅y1+ty
 
 x<sub>pixel2</sub>=a⋅x2+b⋅y2+tx
 
-x<sub>pixel2​</sub>=a⋅x2+b⋅y2+tx
-
-y<sub>pixel2</sub>=c⋅x2+d⋅y2+ty
-
 y<sub>pixel2​</sub>=c⋅x2+d⋅y2+ty
-
-x<sub>pixel3</sub>=a⋅x3+b⋅y3+tx
 
 x<sub>pixel3​</sub>=a⋅x3+b⋅y3+tx
 
 y<sub>pixel3</sub>=c⋅x3+d⋅y3+ty
 
-y<sub>pixel3</sub>​=c⋅x3+d⋅y3+ty
 
 The A matrix is constructed using the real-world coordinates, and the vector b contains the pixel coordinates.
 
