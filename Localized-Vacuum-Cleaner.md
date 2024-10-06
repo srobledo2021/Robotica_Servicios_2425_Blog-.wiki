@@ -185,4 +185,4 @@ Then we set the connections between these nodes (eg. A->B,A->F,F->A) and we will
 We are also using a BFS algorithm to search for the closest 'free' cell to our current location.
 
 
-![image](https://github.com/user-attachments/assets/d044fad4-56da-4d4b-8340-0dae8410a386)
+![image](https://github.com/user-attachments/assets/d044fad4-56da-4d4b-8340-0dae8410a386)![20241006_145759](https://github.com/user-attachments/assets/0c3e3a04-9c8c-4b3c-8c4c-2bf520e8be01)
