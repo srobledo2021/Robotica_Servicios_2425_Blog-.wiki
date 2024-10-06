@@ -156,9 +156,9 @@ We will be using this algorithm to get the whole path before moving around. Once
 The robot checks neighboring cells in a prioritized order (for example, moving up first, then right, down, and finally left).
 
 The robot moves to a new valid neighboring cell and marks it as visited.
-If no valid neighboring cells are found (the robot is surrounded by obstacles or has already visited the neighboring cells), it backtracks to the last visited cell that has unexplored neighbors.
+If no valid neighboring cells are found (the robot is surrounded by obstacles or has already visited the neighboring cells), it implements a  **checkpoint recovery system**, that is described later.
 
-This process of moving forward and backtracking continues until the entire grid is covered or the goal is reached
+This process of moving forward and backtracking continues until the entire grid is covered.
 
 ----------------------------------------------
 
@@ -170,6 +170,19 @@ To navigate we are using the same method as the one used in the exercise 4 made 
 
 ![image](https://github.com/user-attachments/assets/dbb5049b-872a-4031-b0f3-853a697f8c41)
 
+The way the code is implemented, the vacuum gets stuck as it tries to reach a cell that can not be reached in a straight line. The robot has to navigate avoiding the walls. Here is a picture of what would have happened if there were no physical walls:
+
 ![image](https://github.com/user-attachments/assets/7a3db6a5-b939-4061-9d0e-0649a762771a)
+
+To solve this, we are using a **checkpoint recovery system**.
+
+# **Checkpoint recovery system**
+
+If we want to get to a cell that can not be reached by following a straight line, we will be following some already set checkpoints.
+We are giving each one a letter(eg. 'C' = [14,23]) so that the we can use the Euclidean distance to know which checkpoint is the closest to the current location, and which one is the closest to the cell we want to travel to. 
+Then we set the connections between these nodes (eg. A->B,A->F,F->A) and we will be using a BFS search to obtain the checkpoint path that the robot will be following.
+
+We are also using a BFS algorithm to search for the closest 'free' cell to our current location.
+
 
 ![image](https://github.com/user-attachments/assets/d044fad4-56da-4d4b-8340-0dae8410a386)
