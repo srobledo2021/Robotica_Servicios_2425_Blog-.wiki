@@ -138,7 +138,7 @@ To do the conversion from pixels to cells, firs we need to convert the map into 
 To guess in which cell is a pixel or which pixel can be related to a cell, we simply divide the map width and height by the cell size we want. By multiplying or dividing we can guess that. Take into account that when we transform the cell, we are given the top left pixel.
 
 ----------------------------------------------
-# **BSA algorithm**
+### **BSA algorithm**
 
 We will be using this algorithm to get the whole path before moving around. Once we get the path, we simply use navigation to iterate through the path and follow each cell.
 
@@ -151,7 +151,7 @@ This process of moving forward and backtracking continues until the entire grid 
 
 ----------------------------------------------
 
-# **Navigation**
+### **Navigation**
 
 To navigate we are using the same method as the one used in the exercise 4 made last year course. Which is by creating a function and the input values are the target. The function recursively gets the robot location, and uses the Euclidean distance to get closer to the objective:
 
@@ -172,7 +172,7 @@ The way the code is implemented, the vacuum gets stuck as it tries to reach a ce
 
 To solve this, we are using a **checkpoint recovery system**.
 
-# **Checkpoint recovery system**
+### **Checkpoint recovery system**
 
 If we want to get to a cell that can not be reached by following a straight line, we will be following some already set checkpoints.
 We are giving each one a letter(eg. 'C' = [14,23]) so that the we can use the Euclidean distance to know which checkpoint is the closest to the current location, and which one is the closest to the cell we want to travel to. 
@@ -184,6 +184,7 @@ We are also using a BFS algorithm to search for the closest 'free' cell to our c
 ![image](https://github.com/user-attachments/assets/d044fad4-56da-4d4b-8340-0dae8410a386)![20241006_145759](https://github.com/user-attachments/assets/0c3e3a04-9c8c-4b3c-8c4c-2bf520e8be01)
 
 ---------------------------------------------------------------------------- 
+# Media
 
 The final result is this one: 
 
