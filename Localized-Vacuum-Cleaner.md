@@ -182,3 +182,9 @@ We are also using a BFS algorithm to search for the closest 'free' cell to our c
 
 
 ![image](https://github.com/user-attachments/assets/d044fad4-56da-4d4b-8340-0dae8410a386)![20241006_145759](https://github.com/user-attachments/assets/0c3e3a04-9c8c-4b3c-8c4c-2bf520e8be01)
+
+---------------------------------------------------------------------------- 
+
+The final result is this one: 
+![image](https://github.com/user-attachments/assets/a8661b08-04fc-419d-a2ae-13ba644413ac)
+
