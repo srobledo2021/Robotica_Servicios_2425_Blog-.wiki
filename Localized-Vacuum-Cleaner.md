@@ -153,7 +153,14 @@ This process of moving forward and backtracking continues until the entire grid 
 
 # **Navigation**
 
-To navigate we are using the same method as the one used in the exercise 4 made last year course. Which is by creating a function and the input values are the target. The function recursively gets the robot location, and uses the Euclidean distance to get closer to the objective. At the same time, you get the real angle to target and subtract the current robot yaw, so that by doing this, the robot can reach the objective.
+To navigate we are using the same method as the one used in the exercise 4 made last year course. Which is by creating a function and the input values are the target. The function recursively gets the robot location, and uses the Euclidean distance to get closer to the objective:
+
+![image](https://github.com/user-attachments/assets/fa4ab71d-e9b0-42d0-a8dd-6c1a32b506dc)
+ 
+To make the vacuum cleaner get to the cell we are using the logic of spinning and facing the target.As we keep iterating, we want to keep decreasing the difference between where the car is facing and the target. If we normalize the angle, it will always be between -pi and pi. 
+
+![image](https://github.com/user-attachments/assets/83e37730-91f6-4acd-9789-355a5a4d3054)
+
 
 ---------------------------------------------
 
