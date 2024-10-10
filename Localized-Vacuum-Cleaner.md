@@ -196,4 +196,4 @@ https://github.com/user-attachments/assets/c2ec0ec5-1c3f-4fbb-89de-5d76f7b43e23
 
 # Issues
 
-Sometimes in this new version of Unibotics, at the beginning, it might not do the affine transformation properly. I just reload the code
+Sometimes in this new version of Unibotics, at the beginning, it might not do the affine transformation properly. I just reload the code to make it work.
