@@ -11,20 +11,44 @@ The objective of this practice is to implement the logic that allows a quadrotor
 
 ----------------------------------------------
 
-# **Resolution**
+# **API**
 
-First of all we need to get to know the robot API: 
-- HAL.setV() - to set the linear speed
-- HAL.setW() - to set the angular velocity
-- HAL.getPose3d().x - to get the X coordinate of the robot
-- HAL.getPose3d().y - to get the Y coordinate of the robot
-- HAL.getPose3d().yaw - to get the orientation of the robot
+Sensors and drone state
+- HAL.get_position() - Returns the actual position of the drone as a numpy array [x, y, z], in m.
+- HAL.get_velocity() - Returns the actual velocities of the drone as a numpy array [vx, vy, vz], in m/s
+- HAL.get_yaw_rate() - Returns the actual yaw rate of the drone, in rad/s.
+- HAL.get_orientation() - Returns the actual roll, pitch and yaw of the drone as a numpy array [roll, pitch, yaw], in rad.
+- HAL.get_roll() - Returns the roll angle of the drone, in rad
+- HAL.get_pitch() - Returns the pitch angle of the drone, in rad.
+- HAL.get_yaw() - Returns the yaw angle of the drone, in rad.
+- HAL.get_landed_state() - Returns 1 if the drone is on the ground (landed), 2 if the drone is in the air and 4 if the drone is landing. 0 could be also  returned if the drone landed state is unknown.
 
-In my case, I will be using the function 'get_robot_position()' to get these last 3 numbers in only one call.
+Actuators and drone control
+The three following drone control functions are non-blocking, i.e. each time you send a new command to the aircraft it immediately discards the previous control command.
 
-- GUI.showNumpy(mat) - Displays the matrix sent. Accepts an uint8 numpy matrix, values ranging from 0 to 127 for grayscale and values 128 to 134 for predetermined colors.
+1. Position control
+- HAL.set_cmd_pos(x, y, z, az) - Commands the position (x,y,z) of the drone, in m and the yaw angle (az) (in rad) taking as reference the first takeoff point (map frame)
 
-- GUI.getMap(url) - Returns a numpy array with the image data in a 3 dimensional array (R, G, B, A). The URL of the Vacuum Cleaner Loc map is ‘/RoboticsAcademy/exercises/static/exercises/vacuum_cleaner_loc_newmanager/resources/mapgrannyannie.png
+2. Velocity control
+- HAL.set_cmd_vel(vx, vy, vz, az) - Commands the linear velocity of the drone in the x, y and z directions (in m/s) and the yaw rate (az) (rad/s) in its body fixed frame
+
+3. Mixed control
+
+- HAL.set_cmd_mix(vx, vy, z, az) - Commands the linear velocity of the drone in the x, y directions (in m/s), the height (z) related to the takeoff point and the yaw rate (az) (in rad/s)
+
+Drone takeoff and land
+Besides using the buttons at the drone teleoperator GUI, taking off and landing can also be controlled from the following commands in your code:
+
+- HAL.takeoff(height) - Takeoff at the current location, to the given height (in m)
+- HAL.land() - Land at the current location.
+
+Drone cameras
+- HAL.get_frontal_image() - Returns the latest image from the frontal camera as a OpenCV cv2_image
+- HAL.get_ventral_image() - Returns the latest image from the ventral camera as a OpenCV cv2_image
+
+GUI
+- GUI.showImage(cv2_image) - Shows a image of the camera in the GUI
+- GUI.showLeftImage(cv2_image) - Shows another image of the camera in the GUI
 
 ----------------------------------------------
 
