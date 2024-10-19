@@ -81,8 +81,11 @@ We are loading Haar Cascade models  like this:
 ```python3
 face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 ```
+
 Then we can keep the faces and get the drone coordinates in the moment of recognition.(Drone is flying above).
+
 ---------------------------------------------------------------------------- 
+
 # Media
 
 Here is a quick demo: 
