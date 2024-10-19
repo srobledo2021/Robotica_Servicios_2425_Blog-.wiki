@@ -57,10 +57,20 @@ Besides using the buttons at the drone teleoperator GUI, taking off and landing 
 
 # Step by step
 
-First of all, we need the relation between the real robot position and the pixel it is located in. To do this, we move the robot to the upper left corner
-
+This exercise can be splitted into two steps. The first one is the drone movement, as we need to reach the area where the survivors are and as soon as the drone runs out of battery, return back to our home base (which is the boat). The second one is the face recognition and the coordinates message.
 
 ### **Movement**
+
+We need to reach this coordinates: 40º16’47.23” N, 3º49’01.78” W. As we are told that survivors are known to be close to that point. However, we are given a [webpage](http://rcn.montana.edu/Resources/Converter.aspx) that converts those UTM coordinates, to decimal coordinates (latitude and longitude).
+
+Now that we know where the survivors are, we need to get there.
+
+First step is taking off the drone with the *HAL.takeoff(height)* function. Then from all the controll methods that we are able to use, we will be using the position control: set_cmd_pos(x,y,z,angle).
+
+Once we reach the objetive point, we will start a 'squared spiral' to have a look arount that spot and find the survivors. We will be adding more side lenght to each iteration, so that squares are bigger on each iteration.
+
+**Time** library is being used to control times when moving around and also for the battery level. We are simulating that the battery will last for about 9 minutes. This is why we have a global time counter, and as soon as we reach 7 minutes, the drone will return back to the base, and land on the green square.
+
 
 
 ### **Face Recognition**
