@@ -84,6 +84,9 @@ face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_fronta
 
 Then we can keep the faces and get the drone coordinates in the moment of recognition.(Drone is flying above).
 
+
+However, Haar Cascades method can only recognise faces when the image is not tilted, that is why as we are getting images from the ventral camera, we are constantly rotating them. (Rotation is being done with opencv too).
+
 ---------------------------------------------------------------------------- 
 
 # Media
