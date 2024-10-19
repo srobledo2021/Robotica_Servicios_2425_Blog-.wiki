@@ -65,17 +65,23 @@ We need to reach this coordinates: 40º16’47.23” N, 3º49’01.78” W. As w
 
 Now that we know where the survivors are, we need to get there.
 
-First step is taking off the drone with the *HAL.takeoff(height)* function. Then from all the controll methods that we are able to use, we will be using the position control: set_cmd_pos(x,y,z,angle).
+First step is taking off the drone with the *HAL.takeoff(height)* function. Then from all the control methods that we are able to use, we will be using the position control: set_cmd_pos(x,y,z,angle).
 
 Once we reach the objetive point, we will start a 'squared spiral' to have a look arount that spot and find the survivors. We will be adding more side lenght to each iteration, so that squares are bigger on each iteration.
 
 **Time** library is being used to control times when moving around and also for the battery level. We are simulating that the battery will last for about 9 minutes. This is why we have a global time counter, and as soon as we reach 7 minutes, the drone will return back to the base, and land on the green square.
 
 
-
 ### **Face Recognition**
 
+For this section, we are using Haar Cascades from opencv. More information about this method implementation can be found [here](https://docs.opencv.org/4.5.0/db/d28/tutorial_cascade_classifier.html).
 
+We are loading Haar Cascade models  like this:
+
+```python3
+face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+```
+Then we can keep the faces and get the drone coordinates in the moment of recognition.(Drone is flying above).
 ---------------------------------------------------------------------------- 
 # Media
 
