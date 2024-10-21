@@ -87,6 +87,8 @@ Then we can keep the faces and get the drone coordinates in the moment of recogn
 
 However, Haar Cascades method can only recognise faces when the image is not tilted, that is why as we are getting images from the ventral camera, we are constantly rotating them. (Rotation is being done with opencv too).
 
+
+We are using UTM library to change latitude and altitude coordinates to UTM. Then we can print survivor´s coordinates in utm stile
 ---------------------------------------------------------------------------- 
 
 # Media
