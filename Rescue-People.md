@@ -89,6 +89,7 @@ However, Haar Cascades method can only recognise faces when the image is not til
 
 
 We are using UTM library to change latitude and altitude coordinates to UTM. Then we can print survivor´s coordinates in utm stile
+
 ---------------------------------------------------------------------------- 
 
 # Media
