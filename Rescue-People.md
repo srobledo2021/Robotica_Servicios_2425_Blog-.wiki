@@ -93,7 +93,7 @@ However, Haar Cascades method can only recognise faces when the image is not til
 
 Here is a quick demo: 
 
-https://github.com/user-attachments/assets/9c3568b8-ffc4-484c-9132-99ecedc1620c
+https://github.com/user-attachments/assets/0d20b05a-f09e-48a9-b57e-ac69ba710a6e
 
 However, the full working video is here:
 
