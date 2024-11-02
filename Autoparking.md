@@ -36,7 +36,9 @@ The objective of this practice is to implement the logic of a navigation algorit
 ----------------------------------------------
 
 # Step by step
-## Parking manoeuvre
+## Parking manoeuvre in 3 scenarios:
+
+## First scenario: empty space between two cars
 
 Once the car is placed in a position that will allow it to manoeuvre and park properly, it will start moving by following this patter:
 
@@ -53,6 +55,11 @@ Once the car is placed in a position that will allow it to manoeuvre and park pr
 
 ### The autonomized vehicle will turn to align the car row once the front laser finds the front car at about its 100º, and after that it will move forward or backward to leave empty space between cars.
 ![image](https://github.com/user-attachments/assets/9815853d-b981-450a-831b-a6399acc7cd6)
+
+
+## Second scenario: huge empty space behind one car
+
+## Third scenario: huge empty space in front of a car
 
 # Media:
 ![image](https://github.com/user-attachments/assets/5f4b4bda-e6de-4cbc-8f02-475c591e579c)
