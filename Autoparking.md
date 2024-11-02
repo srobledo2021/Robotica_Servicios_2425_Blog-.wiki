@@ -49,6 +49,8 @@ Once the car is placed in a position that will allow it to manoeuvre and park pr
 
 ### The autonomized vehicle will correct its position and reorientate looking forward when the back laser detects 45º is much higher than before(there is the free space to park)
 
+![image](https://github.com/user-attachments/assets/89163fff-b9cb-486a-8daa-1bd4ee71075c)
+
 # Media:
 ![image](https://github.com/user-attachments/assets/5f4b4bda-e6de-4cbc-8f02-475c591e579c)
 
