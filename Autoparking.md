@@ -69,7 +69,10 @@ Two methods have been tried here and we will explain them, but we will only be u
 We will be using two confirmation steps and once they both succeed, we will be able to park afterwards.
 For this method we will have two counters, one first counter from the front laser, that will measure all distances from 0º to 60º. Every laser beam measurement that finds and empty space in the front right of the car, will add the counter up 1. Once we have this first confirmation, same thing will be done when the empty space is located on the right side of our car, but this time measures will be taken with the right laser. Once we have both confirmations, we will be sure there is a suitable place to park.
 
-https://github.com/user-attachments/assets/ae316244-0826-4615-8d9d-a5e74459b106
+
+https://github.com/user-attachments/assets/716e9527-c627-47f1-afeb-0a90e20cf07e
+
+
 
 ## Kalman filter
 In this exercise, the Kalman Gain is a factor that determines how much weight the new measurement (from the sensor) should have in updating the car’s current estimate of its position or distance from the wall.
