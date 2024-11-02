@@ -36,6 +36,30 @@ The objective of this practice is to implement the logic of a navigation algorit
 ----------------------------------------------
 
 # Step by step
+
+# How to move forward without bumping into a car.
+
+Several methods have been tried here and we will explain them, but we will only be using one in the end.
+
+## Find straight lines in cars:
+
+From all right laser distances, we will find a line that contains all those points, after that we can correct our angular speed depending on the angle the line is tilted. To do that we need to solve the equations:
+```
+    x_points = np.arange(len(right_distances))
+    y_points = np.array(right_distances)
+
+    # Linear regression on points and get slope
+    coefficients = np.polyfit(x_points, y_points, 1)
+    slope = coefficients[0]
+
+```
+
+# How to find an empty space
+
+Two methods have been tried here and we will explain them, but we will only be using one in the end.
+
+
+
 ## Parking manoeuvre in 3 scenarios:
 
 ## First scenario: empty space between two cars
