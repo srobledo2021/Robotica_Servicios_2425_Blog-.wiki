@@ -44,7 +44,8 @@ Once the car is placed in a position that will allow it to manoeuvre and park pr
 ![image](https://github.com/user-attachments/assets/c5ae8957-07e1-4f56-b762-dddb6da464b3)
 
 ### The autonomized vehicle will move back until the right sensor detects that the depth at aproximately 25º is much higher than before(there is the free space to park)
-![image](https://github.com/user-attachments/assets/b6dcbbc6-3f04-4b10-81e8-e30e5a0a79b9)
+
+![image](https://github.com/user-attachments/assets/d659114a-2127-4f13-ac28-8baca3ea849c)
 
 ### The autonomized vehicle will correct its position and reorientate looking forward when the back laser detects 45º is much higher than before(there is the free space to park)
 
