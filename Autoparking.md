@@ -51,6 +51,8 @@ Once the car is placed in a position that will allow it to manoeuvre and park pr
 
 ![image](https://github.com/user-attachments/assets/89163fff-b9cb-486a-8daa-1bd4ee71075c)
 
+### The autonomized vehicle will turn to align the car row once the front laser finds the front car at about its 100º, and after that it will move forward or backward to leave empty space between cars.
+
 # Media:
 ![image](https://github.com/user-attachments/assets/5f4b4bda-e6de-4cbc-8f02-475c591e579c)
 
