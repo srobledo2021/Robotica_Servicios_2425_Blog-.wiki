@@ -53,10 +53,25 @@ From all right laser distances, we will find a line that contains all those poin
     slope = coefficients[0]
 
 ```
+There is a very similar way to to this which is:
+
+# Singular Value Decomposition (SVD) 
+It is a technique for analyzing data in multiple dimensions and finding the primary directions within a set of data points. 
+To keep the vehicle on a straight path, we can apply this algorythm to the vehicle´s right sensor measurements. The idea is to find the best-fit line  for these points, then align the car to match this direction.
+
 
 # How to find an empty space
 
 Two methods have been tried here and we will explain them, but we will only be using one in the end.
+
+# **Confidence Variable( The one used in this exercise)**
+
+We will be using two confirmation steps and once they both succeed, we will be able to park afterwards.
+For this method we will have two counters, one first counter from the front laser, that will measure all distances from 0º to 60º. Every laser beam measurement that finds and empty space in the front right of the car, will add the counter up 1. Once we have this first confirmation, same thing will be done when the empty space is located on the right side of our car, but this time measures will be taken with the right laser. Once we have both confirmations, we will be sure there is a suitable place to park.
+
+
+
+# Kalman filter
 
 
 
