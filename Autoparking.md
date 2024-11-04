@@ -5,7 +5,7 @@
 
 # **Introduction**
 
-The objetive of this practice is to implement the logic of a navigation algorithm for an automated vehicle. The vehicle must find a parking space and park properly.
+The goal of this practice is to implement the logic of a navigation algorithm for an automated vehicle. The vehicle must find a parking space and park properly.
 
 ![image](https://github.com/user-attachments/assets/a3b499a2-b3a1-4bd1-9ac6-f694415aeebe)
 
