@@ -56,8 +56,18 @@ From all right laser distances, we will find a line that contains all those poin
 There is a very similar way to to this which is:
 
 ## Singular Value Decomposition (SVD) 
-It is a technique for analyzing data in multiple dimensions and finding the primary directions within a set of data points. 
-To keep the vehicle on a straight path, we can apply this algorythm to the vehicle´s right sensor measurements. The idea is to find the best-fit line  for these points, then align the car to match this direction.
+In this exercise, Singular Value Decomposition (SVD) is used to help keep the car aligned with a set of distances measured by its right-side sensor. The SVD can find the direction of these points,the line or direction of the wall or obstacles on the car's right side. The car then uses this information to adjust its angle to maintain a constant distance.
+
+First of all, we set the indices as y-coordinates and the distances as y-coordinates
+Then we define a point matrix that combines those x points and y points, suitable for applying SVD. Each row in points represents a single point in the right-side profile of detected objects.
+
+
+From this structured matrix of points, SVD can analyze the relationship of distances on the right side, providing the principal direction for aligning the vehicle. To find the principal direction we calculate the mean of each column, centering the points around the origin by subtracting this mean. The we apply SVD to decompose the centered points matrix.
+
+The resulting vh matrix (V transposed) contains the principal directions of the point cloud in descending order of significance.
+The first row of vh, vh[0], represents the primary direction vector. This vector indicates the predominant orientation of objects on the right side, which the vehicle can use to stay aligned.
+
+By aligning the vehicle with this principal direction, the system maintains a steady path parallel to the objects on the right side.
 
 
 # How to find an empty space?
