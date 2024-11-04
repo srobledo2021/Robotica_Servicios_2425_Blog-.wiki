@@ -109,7 +109,7 @@ Once the car is placed in a position that will allow it to manoeuvre and park pr
 # Media:
 
 Full demo:
-[Youtube Link]() or speed up video:
+[Youtube Link](https://youtu.be/rsV4oHcTaHU) or speed up video:
 
 https://github.com/user-attachments/assets/95da8b9f-7620-4898-a009-d7da34b7ab22
 
