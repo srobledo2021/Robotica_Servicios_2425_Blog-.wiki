@@ -74,5 +74,4 @@ To check when a state is valid (isStateValid()), we are using this logic:
 
 The plan validates a state for the robot itself or carrying a load. A circular area fitting the robot or the load dimensions is checked for obstacles. It checks all pixels within the circle for obstacles. If there aren't any, then that state can work.
 
-
-![image](https://github.com/user-attachments/assets/2a280faf-8e52-47ac-b482-880e8ef81949)
+![image](https://github.com/user-attachments/assets/1bffee57-1151-48d7-ad92-fc32273e18c6)
