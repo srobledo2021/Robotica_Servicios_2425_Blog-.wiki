@@ -33,9 +33,13 @@ The objective of this practice is to implement the logic that allows a logistics
 First step is to create a conversion from map pixels to real coordinates and real coordinates to pixels. For this we need to take into account both map and real world coordinates:
 
 MAP_WIDTH = 415 p
+
 MAP_HEIGHT = 279 p
+
 REAL_WIDTH = 20.62 m
+
 REAL_HEIGHT = 13.6 m
+
 
 For those conversions, we are using scaling coefficients that allow us to know the relationship between every pixel and every real world coordinate.
 ```
