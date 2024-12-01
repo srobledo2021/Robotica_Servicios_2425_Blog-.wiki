@@ -68,9 +68,9 @@ The algorithm is:
 
 - Call plan_path with the start and goal points.
 
-- Use isStateValid or isStateValidwithLoad dynamically based on the robot's state, to avoid hitting obstacles.
+- Use isStateValid or isStateValidwithLoad dynamically based on the robot's state(with or without load), to avoid hitting obstacles.
 
-- Uses RRTConnect to optimize the path
+- Uses RRTstar (Rapidly-exploring Random Tree Star). Which is an advanced sampling-based motion planning algorithm. While RRT focuses on quickly finding a path, RRTstar  finds an optimal solution.
 
 - Use the planned path to navigate the robot to the goal. (Last part)
 
