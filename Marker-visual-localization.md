@@ -40,6 +40,19 @@ To localize the robot in the map, this equation must be solved:
 `
 RTWorldToRobot = RT_WorldToMarker * RT_MarkerToCamera * RT_CameraToRobot
 `
+- The RTWorldToRobot matrix represents the relation between the actual map and the robot location
+- The RT_WorldToMarker matrix 
+- The RT_MarkerToCamera matrix
+- The RT_CameraToRobot matrix can be obtained from the sdf files included in the wiki [link](https://github.com/JdeRobot/RoboticsInfrastructure/blob/humble-devel/CustomRobots/turtlebot3/models/turtlebot3_waffle/model.sdf). It represents the relation between the 'camera_link' and the 'base_link' of the robot. It is this one: 
+```
+RT_CameraToRobot = np.array([
+            [1, 0, 0, 0.069],
+            [0, 1, 0, -0.047],
+            [0, 0, 1, 0.107],
+            [0, 0, 0, 1]
+        ])
+```
+![image](https://github.com/user-attachments/assets/3ba8cb20-6a46-458b-bd6a-7374397bf79a)
 
 ---------------------------------------------------------------------------- 
 # Media
