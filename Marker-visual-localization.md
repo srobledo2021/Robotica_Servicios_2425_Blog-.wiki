@@ -154,4 +154,8 @@ In this video it is shown how the robot detects both tags but takes the one with
 
 https://github.com/user-attachments/assets/6d421dd5-fb67-4ed8-9b53-2c53239f23e8
 
+Here's a video of the robot going through a phase with no reference tags and using the odometry instead:
+
+
+https://github.com/user-attachments/assets/84d55f80-2d9f-4be4-985c-3980e9a1edc0
 
