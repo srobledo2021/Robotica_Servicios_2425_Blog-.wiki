@@ -31,7 +31,30 @@ First of all we need to get to know the robot API:
 
 # Step by step
 
+## FSM(Finite State Machine)
+
+We will be using a really simple FSM with 3 states:
+
+- FORWARD
+- BACKWARD
+- TURN
+
+They will be used just to test that the guessed location is the correct one.
+
+
 ## Visual Markers: AprilTags
+
+A deeper explanation is done in the actual practise [wiki](https://jderobot.github.io/RoboticsAcademy/exercises/ComputerVision/marker_visual_loc). However, here is a quick explanation:
+
+- First of all, we need to convert the image from the camera into a grayscale one.
+
+- Then we set up the camera configuration matrix, with its focal_length and center. We won´t have distorsion coefficients.
+
+- Using pyapriltags library, tags will be found in the image and 'detector.detect(gray)' will provide the tags. This tags provided will have information such as the corners and the id: 'tag.corners', 'tag.tag_id'.
+
+- When more than 2 tags are found, we will be using only the nearest one, that will provide a higher 'weight', by saying this, it is meant that clearer and more precise information will be provided. More information about this can be found in this [paper](https://gsyc.urjc.es/jmplaza/papers/jornadasautomatica2016-pnp.pdf). 
+
+- Now that we have detected the tags with their ids and corners, it is time to use this information in several methods to find the robot current location. 
 
 ## Robot Localization
 
