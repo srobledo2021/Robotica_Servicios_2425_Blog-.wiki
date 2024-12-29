@@ -40,9 +40,19 @@ To localize the robot in the map, this equation must be solved:
 `
 RTWorldToRobot = RT_WorldToMarker * RT_MarkerToCamera * RT_CameraToRobot
 `
-- The RTWorldToRobot matrix represents the relation between the actual map and the robot location
-- The RT_WorldToMarker matrix 
-- The RT_MarkerToCamera matrix can be made up by using the 'solvepnp()' function and so, we obtain the rotation vector and translation vector. Then 'rodrigues()' fucntion is used to convert the rotation vector to a 3x3 matrix. 
+- The RT_WorldToMarker matrix can be made mixing a rotation and a translation:
+```
+RT_WorldToMarker = np.array([
+            [np.cos(tag_yaw), -np.sin(tag_yaw), 0, tag_x],
+            [np.sin(tag_yaw),  np.cos(tag_yaw), 0, tag_y],
+            [0,                              0, 1, tag_z],
+            [0,                              0, 0, 1]
+        ])
+
+```
+Third column represents the tag location X and Y ( given in the yaml file). Tag Z is known from the documentation: 0.8m.
+
+- The RT_MarkerToCamera matrix can be made up by using the 'solvepnp()' function and so, we obtain the rotation vector and translation vector. Then 'rodrigues()' function is used to convert the rotation vector to a 3x3 matrix. 
 It is done like this:  
 ```
 cv2.solvePnP(
@@ -52,13 +62,36 @@ cv2.solvePnP(
 Where:
     - TAG_CORNERS_3D represent the marker coorners in its own coordinate system.
 
+    - corners_2D represent the detected 2D image positions of the tag corners.
+
+    - CAMERA_MATRIX,DIST_COEFFS: Define the camera's intrinsic parameters and distortion correction.
+
     - [SOLVEPNP_IPPE_SQUARE](https://docs.opencv.org/4.x/d5/d1f/calib3d_solvePnP.html) Method is based on the paper of Toby Collins and Adrien Bartoli. "Infinitesimal Plane-Based Pose Estimation". This method is suitable for marker pose estimation. It requires 4 coplanar object points defined in the following order:
 point 0: [-squareLength / 2, squareLength / 2, 0]
 point 1: [ squareLength / 2, squareLength / 2, 0]
 point 2: [ squareLength / 2, -squareLength / 2, 0]
 point 3: [-squareLength / 2, -squareLength / 2, 0]
 
+It is really important to know that this matrix has to be multiplied to a RT_AdjustToGazebo matrix, before the final equation. This is due to the fact that OpenCV uses the following coordinate system relative to the camera:
+X points to the right,
+Y points downward,
+Z points forward.
+In contrast, Gazebo employs a different coordinate system:
+X points east,
+Y points north,
+Z points upward.
+To align OpenCV's coordinate system with Gazebo's, two rotations are required:
+A -90° rotation around the X-axis,
+Followed by a -90° rotation around the Z-axis.
+
+Knowing this, we can calculate the 'final' RT_MarkerToCamera matrix:
+```
+RT_MarkerToCamera = np.dot(RT_AdjustToGazebo , RT_MarkerToCamera)
+
+```
+
 - The RT_CameraToRobot matrix can be obtained from the sdf files included in the wiki [link](https://github.com/JdeRobot/RoboticsInfrastructure/blob/humble-devel/CustomRobots/turtlebot3/models/turtlebot3_waffle/model.sdf). It represents the relation between the 'camera_link' and the 'base_link' of the robot. It is this one: 
+
 ```
 RT_CameraToRobot = np.array([
             [1, 0, 0, 0.069],
@@ -68,6 +101,21 @@ RT_CameraToRobot = np.array([
         ])
 ```
 ![image](https://github.com/user-attachments/assets/3ba8cb20-6a46-458b-bd6a-7374397bf79a)
+
+- The RTWorldToRobot matrix represents the relation between the actual map and the robot location. Robot coordinates will actually be obtained from this matrix, taking into account that this matrix summarizes the location and rotation. Robot X and Y can be obtained from the third column(translation part of the matrix). For the yaw, first thing needed is the pitch:
+```
+pitch = atan2(-R[2, 0], sqrt(R[0, 0] * R[0, 0] + R[1, 0] * R[1, 0]))
+```
+R[2, 0] forward direction
+sqrt{R[0, 0]^2 + R[1, 0]^2}  forward direction in the XY plane.
+atan2: calculates the angle while considering the quadrant of the input.
+
+Once pitch is known, the yaw angle can be extracted as:
+```
+yaw = np.arctan2(rotation_matrix[1, 0] / np.cos(pitch), rotation_matrix[0, 0] / np.cos(pitch)) +  np.pi / 2
+
+```
+Adding 90º is being made for the coordinate system's alignment between the camera's and the world’s frame.
 
 ---------------------------------------------------------------------------- 
 # Media
