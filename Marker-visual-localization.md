@@ -60,17 +60,22 @@ cv2.solvePnP(
     )
 ```
 Where:
-    - TAG_CORNERS_3D represent the marker coorners in its own coordinate system.
 
-    - corners_2D represent the detected 2D image positions of the tag corners.
+- TAG_CORNERS_3D represent the marker coorners in its own coordinate system.
 
-    - CAMERA_MATRIX,DIST_COEFFS: Define the camera's intrinsic parameters and distortion correction.
+- corners_2D represent the detected 2D image positions of the tag corners.
 
-    - [SOLVEPNP_IPPE_SQUARE](https://docs.opencv.org/4.x/d5/d1f/calib3d_solvePnP.html) Method is based on the paper of Toby Collins and Adrien Bartoli. "Infinitesimal Plane-Based Pose Estimation". This method is suitable for marker pose estimation. It requires 4 coplanar object points defined in the following order:
-point 0: [-squareLength / 2, squareLength / 2, 0]
-point 1: [ squareLength / 2, squareLength / 2, 0]
-point 2: [ squareLength / 2, -squareLength / 2, 0]
-point 3: [-squareLength / 2, -squareLength / 2, 0]
+- CAMERA_MATRIX,DIST_COEFFS: Define the camera's intrinsic parameters and distortion correction.
+
+- [SOLVEPNP_IPPE_SQUARE](https://docs.opencv.org/4.x/d5/d1f/calib3d_solvePnP.html) Method is based on the paper of Toby Collins and Adrien Bartoli. "Infinitesimal Plane-Based Pose Estimation". This method is suitable for marker pose estimation. It requires 4 coplanar object points defined in the following order:
+
+   point 0: [-squareLength / 2, squareLength / 2, 0]
+
+   point 1: [ squareLength / 2, squareLength / 2, 0]
+
+   point 2: [ squareLength / 2, -squareLength / 2, 0]
+
+   point 3: [-squareLength / 2, -squareLength / 2, 0]
 
 It is really important to know that this matrix has to be multiplied to a RT_AdjustToGazebo matrix, before the final equation. This is due to the fact that OpenCV uses the following coordinate system relative to the camera:
 X points to the right,
@@ -106,9 +111,11 @@ RT_CameraToRobot = np.array([
 ```
 pitch = atan2(-R[2, 0], sqrt(R[0, 0] * R[0, 0] + R[1, 0] * R[1, 0]))
 ```
-R[2, 0] forward direction
-sqrt{R[0, 0]^2 + R[1, 0]^2}  forward direction in the XY plane.
-atan2: calculates the angle while considering the quadrant of the input.
+   R[2, 0] forward direction
+
+   sqrt{R[0, 0]^2 + R[1, 0]^2}  forward direction in the XY plane.
+
+   atan2: calculates the angle while considering the quadrant of the input.
 
 Once pitch is known, the yaw angle can be extracted as:
 ```
