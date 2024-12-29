@@ -84,7 +84,7 @@ cv2.solvePnP(
 ```
 Where:
 
-- TAG_CORNERS_3D represent the marker coorners in its own coordinate system.
+- TAG_CORNERS_3D represent the marker corners in its own coordinate system.
 
 - corners_2D represent the detected 2D image positions of the tag corners.
 
