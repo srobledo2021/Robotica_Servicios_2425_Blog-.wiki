@@ -42,7 +42,22 @@ RTWorldToRobot = RT_WorldToMarker * RT_MarkerToCamera * RT_CameraToRobot
 `
 - The RTWorldToRobot matrix represents the relation between the actual map and the robot location
 - The RT_WorldToMarker matrix 
-- The RT_MarkerToCamera matrix
+- The RT_MarkerToCamera matrix can be made up by using the 'solvepnp()' function and so, we obtain the rotation vector and translation vector. Then 'rodrigues()' fucntion is used to convert the rotation vector to a 3x3 matrix. 
+It is done like this:  
+```
+cv2.solvePnP(
+        TAG_CORNERS_3D, corners_2D, CAMERA_MATRIX, DIST_COEFFS, flags=cv2.SOLVEPNP_IPPE_SQUARE
+    )
+```
+Where:
+    - TAG_CORNERS_3D represent the marker coorners in its own coordinate system.
+
+    - [SOLVEPNP_IPPE_SQUARE](https://docs.opencv.org/4.x/d5/d1f/calib3d_solvePnP.html) Method is based on the paper of Toby Collins and Adrien Bartoli. "Infinitesimal Plane-Based Pose Estimation". This method is suitable for marker pose estimation. It requires 4 coplanar object points defined in the following order:
+point 0: [-squareLength / 2, squareLength / 2, 0]
+point 1: [ squareLength / 2, squareLength / 2, 0]
+point 2: [ squareLength / 2, -squareLength / 2, 0]
+point 3: [-squareLength / 2, -squareLength / 2, 0]
+
 - The RT_CameraToRobot matrix can be obtained from the sdf files included in the wiki [link](https://github.com/JdeRobot/RoboticsInfrastructure/blob/humble-devel/CustomRobots/turtlebot3/models/turtlebot3_waffle/model.sdf). It represents the relation between the 'camera_link' and the 'base_link' of the robot. It is this one: 
 ```
 RT_CameraToRobot = np.array([
