@@ -150,5 +150,8 @@ Adding 90º is being made for the coordinate system's alignment between the came
 ---------------------------------------------------------------------------- 
 # Media
 
-The final result is this one: 
+In this video it is shown how the robot detects both tags but takes the one with more 'weight' as reference:
+
+https://github.com/user-attachments/assets/6d421dd5-fb67-4ed8-9b53-2c53239f23e8
+
 
