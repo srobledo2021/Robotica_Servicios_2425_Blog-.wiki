@@ -33,10 +33,9 @@ First of all we need to get to know the robot API:
 
 ## FSM(Finite State Machine)
 
-We will be using a really simple FSM with 3 states:
+We will be using a really simple FSM with 2 states:
 
 - FORWARD
-- BACKWARD
 - TURN
 
 They will be used just to test that the guessed location is the correct one.
