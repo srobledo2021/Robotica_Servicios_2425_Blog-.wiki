@@ -161,4 +161,4 @@ https://github.com/user-attachments/assets/84d55f80-2d9f-4be4-985c-3980e9a1edc0
 ---------------------------------------------------------------------------- 
 # Issues
 
-Due to the huge delay in Gazebo while using Unibotics, some features like the states, could not be tested properly.
+Due to the huge delay in Gazebo while using Unibotics, some features could not be tested properly.
