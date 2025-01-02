@@ -33,10 +33,10 @@ First of all we need to get to know the robot API:
 
 ## FSM(Finite State Machine)
 
-We will be using a really simple FSM with 2 states:
+We will be using a really simple FSM with 2 states(as there is no bumper):
 
-- FORWARD
-- TURN
+- Spin right
+- Spin left
 
 They will be used just to test that the guessed location is the correct one.
 
@@ -158,3 +158,7 @@ Here's a video of the robot going through a phase with no reference tags and usi
 
 https://github.com/user-attachments/assets/84d55f80-2d9f-4be4-985c-3980e9a1edc0
 
+---------------------------------------------------------------------------- 
+# Issues
+
+Due to the huge delay in Gazebo while using Unibotics, some features like the states, could not be tested properly.
