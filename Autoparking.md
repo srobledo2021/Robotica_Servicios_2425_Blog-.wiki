@@ -83,18 +83,6 @@ For this method we will have two counters, one first counter from the front lase
 https://github.com/user-attachments/assets/716e9527-c627-47f1-afeb-0a90e20cf07e
 
 
-
-## Kalman filter
-In this exercise, the Kalman Gain is a factor that determines how much weight the new measurement (from the sensor) should have in updating the car’s current estimate of its position or distance from the wall.
-
-
-https://github.com/user-attachments/assets/0a1776ca-7d24-4ef7-bfe6-579496d9b2bf
-
-
-## Parking manoeuvre in 3 scenarios:
-
-## First scenario: empty space between two cars
-
 Once the car is placed in a position that will allow it to manoeuvre and park properly, it will start moving by following this patter:
 
 ### The autonomized vehicle is placed next to a car, leaving the parking lot behind that car.
@@ -110,11 +98,6 @@ Once the car is placed in a position that will allow it to manoeuvre and park pr
 
 ### The autonomized vehicle will turn to align the car row once the front laser finds the front car at about its 100º, and after that it will move forward or backward to leave empty space between cars.
 ![image](https://github.com/user-attachments/assets/9815853d-b981-450a-831b-a6399acc7cd6)
-
-
-## Second scenario: huge empty space behind one car
-
-## Third scenario: huge empty space in front of a car
 
 # Media:
 
